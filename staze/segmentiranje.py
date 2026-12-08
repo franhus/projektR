@@ -5,7 +5,7 @@ from shapely.geometry import LineString, Polygon, MultiLineString
 from shapely.ops import split
 
 SEGMENTI = 40
-SIRINA_STAZE = 50.0
+SIRINA_STAZE = 50.0 # pomocna varijabla, nije stvarna sirina staze
 
 
 putanja = os.path.join("staze", "nacrtana_staza.txt")
@@ -50,12 +50,17 @@ segmenti.sort(key=lambda z: linija.project(z.centroid))
 
 # koordinate svakog segmenta
 koordinate_segmenata = []
+centri = []
 for segment in segmenti:
     koordinate = list(segment.exterior.coords) # rubne tocka poligona segmenta
     koordinate_segmenata.append(koordinate)
 
+    centar = segment.representative_point()
+    centri.append([centar.x, centar.y])
+
 # spremanje
 podaci["segmenti"] = koordinate_segmenata
+podaci["centri"] = centri
 with open(putanja, "w") as f:
     json.dump(podaci, f, indent=4)
 
