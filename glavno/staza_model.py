@@ -10,3 +10,5 @@ class Staza:
         self.vanjske = podaci.get("vanjske")
         self.unutarnje = podaci.get("unutarnje")
         self.segmenti = podaci.get("segmenti")
+        self.putanja = podaci.get("putanja")
+        self.odabrane_tocke = podaci.get("odabrane_tocke")

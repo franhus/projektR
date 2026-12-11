@@ -5,8 +5,9 @@ CRVENA = (255, 0, 0)
 ZELENA = (0, 255, 0)
 CRNA = (0, 0, 0)
 LJUBICASTA = (139, 0, 139)
+PLAVA = (0, 0, 255)
 
-def nacrtaj_stazu(ekran, staza):
+def nacrtaj_stazu(ekran, staza, auto):
     # segmenti
     prikaz_segmenata = True
     if prikaz_segmenata:
@@ -25,6 +26,10 @@ def nacrtaj_stazu(ekran, staza):
     # linija
     prikaz_linije = True
     if prikaz_linije:
-        pygame.draw.aalines(ekran, ZELENA, False, staza.linija)
+        pygame.draw.aalines(ekran, ZELENA, False, auto.linija)
 
-    
+    # odabrane tocke
+    prikaz_tocaka = True
+    if prikaz_tocaka and staza.odabrane_tocke:
+        for tocka in staza.odabrane_tocke:
+            pygame.draw.circle(ekran, PLAVA, (int(tocka[0]), int(tocka[1])), 4)

@@ -46,6 +46,11 @@ granice_segmenata = MultiLineString(granice_segmenata)
 segmenti_neporedani = split(staza, granice_segmenata)
 
 segmenti = [segment for segment in segmenti_neporedani.geoms if segment.geom_type == 'Polygon']
+
+# brisu se svi segmenti koji su <= 20% prosjecne povrsine segmenata
+avg_povrsina = sum(seg.area for seg in segmenti) / len(segmenti)
+segmenti = [seg for seg in segmenti if seg.is_valid and seg.area > avg_povrsina * 0.2]
+
 segmenti.sort(key=lambda z: linija.project(z.centroid))
 
 # koordinate svakog segmenta

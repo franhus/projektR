@@ -23,15 +23,15 @@ def pokreni_prikaz(staza, auto):
             if event.type == pygame.QUIT:
                 radi = False
 
-        if not auto.sudar and auto.indeks < len(staza.linija):
+        if not auto.sudar and auto.indeks < len(auto.linija):
             auto.pomakni()
-            if auto.indeks >= len(staza.linija):
+            if auto.indeks >= len(auto.linija):
                 tn = time.time()
             
         ekran.fill(BIJELA)
         
         # iscrtavanje elemenata
-        nacrtaj_stazu(ekran, staza)
+        nacrtaj_stazu(ekran, staza, auto)
         nacrtaj_auto(ekran, auto)
         
         # refresh
